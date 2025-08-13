@@ -1,0 +1,452 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Initialize_Applications" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Filial" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_userPathSGA" Type="InArgument(x:String)" />
+    <x:Property Name="out_SistemException" Type="OutArgument(x:Boolean)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>634,2607</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Initialization_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Management.Automation</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Mail</x:String>
+      <x:String>UiPath.Mail.Activities.Utils</x:String>
+      <x:String>UiPath.Mail.Activities.Business.HtmlEditor</x:String>
+      <x:String>UiPath.Mail.Activities.Business</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>UiPath.Mail.Activities</x:String>
+      <x:String>UiPath.Activities.Contracts</x:String>
+      <x:String>System.Windows.Forms</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Management.Automation</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>UiPath.Mail.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Activities.Contracts</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms.Primitives</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Open applications used in the process and do necessary initialization procedures (e.g., login)." DisplayName="Initialize All Applications" sap:VirtualizedContainerService.HintSize="1389,4767" sap2010:WorkflowViewState.IdRef="Sequence_9">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="FilePath" />
+      <Variable x:TypeArguments="x:String" Name="Robot01" />
+      <Variable x:TypeArguments="x:String" Name="Robot02" />
+      <Variable x:TypeArguments="x:String" Name="Robot03" />
+      <Variable x:TypeArguments="x:String" Name="Robot04" />
+      <Variable x:TypeArguments="x:String" Name="ErickPerceval" />
+      <Variable x:TypeArguments="x:String" Name="PASTA" />
+      <Variable x:TypeArguments="x:String" Name="_Password" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log message" sap:VirtualizedContainerService.HintSize="1056,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="[UiPath.Core.Activities.LogLevel.Warn]" Message="[&quot;Abrindo Aplicativos...&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+    <Assign sap:VirtualizedContainerService.HintSize="1056,114" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[_Password]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[in_Config("Pass").tostring]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Application: Minerion SGA" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="1056,3538" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="Always" ScopeGuid="f568dd77-3daf-40f9-b68d-d6abaf8602e4" Version="V2" WindowResize="Maximize">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="1022,3320" sap2010:WorkflowViewState.IdRef="Sequence_12">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Delay Duration="00:00:05" sap:VirtualizedContainerService.HintSize="988,123" sap2010:WorkflowViewState.IdRef="Delay_2" />
+            <uix:NCheckState DisplayName="Check App State 'Fida Mobilecoffee Fidac…'" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="988,496" sap2010:WorkflowViewState.IdRef="NCheckState_8" ScopeIdentifier="f568dd77-3daf-40f9-b68d-d6abaf8602e4" Timeout="3" Version="V4">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="450,245" sap2010:WorkflowViewState.IdRef="Sequence_67">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'logoutSair'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,183" sap2010:WorkflowViewState.IdRef="NClick_7" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f568dd77-3daf-40f9-b68d-d6abaf8602e4" Version="V4">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="fida.software.inf.br/mod150/Dashboard" CVScreenId="ee34e536-d3f6-40e6-8143-d86cdf48b5f5" DesignTimeRectangle="1054, 181, 86, 56" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='logoutSair' parentid='fixed' tag='A' /&gt;" Guid="cc1c5033-e601-4d0f-b67b-a6c97cc03ece" InformativeScreenshot="5ae2ba93e27802642bf197b71d2e9f37.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Fida' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.IfNotExists>
+                <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,92" sap2010:WorkflowViewState.IdRef="Sequence_68">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </uix:NCheckState.IfNotExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable BrowserURL="fida.software.inf.br/mod150/Dashboard" DesignTimeRectangle="8, 181, 1905, 56" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;webctrl parentid='fixed' tag='DIV' /&gt;" Guid="b6a61d97-9abe-48fd-a398-54178890baae" InformativeScreenshot="d3357fd0c84e3954b8cffbd62ab652f8.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Fida' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+              </uix:NCheckState.Target>
+            </uix:NCheckState>
+            <Sequence DisplayName="Login" sap:VirtualizedContainerService.HintSize="988,1208" sap2010:WorkflowViewState.IdRef="Sequence_13">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Delay Duration="00:00:03" sap:VirtualizedContainerService.HintSize="954,123" sap2010:WorkflowViewState.IdRef="Delay_1">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Delay>
+              <uix:NCheckState DisplayName="Login verificação" sap:VirtualizedContainerService.HintSize="954,991" sap2010:WorkflowViewState.IdRef="NCheckState_7" ScopeIdentifier="f568dd77-3daf-40f9-b68d-d6abaf8602e4" Timeout="3" Version="V3">
+                <uix:NCheckState.IfExists>
+                  <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="450,747" sap2010:WorkflowViewState.IdRef="Sequence_45">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DelayBefore="0.3" DisplayName="Identificação" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,251" sap2010:WorkflowViewState.IdRef="NTypeInto_1" ScopeIdentifier="f568dd77-3daf-40f9-b68d-d6abaf8602e4" Text="[in_Config(&quot;User&quot;).ToString]" Version="V3">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="fida.software.inf.br/mod000" CVScreenId="3a5be684-4465-4776-9a87-8699345ee988" DesignTimeRectangle="793, 465, 350, 50" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;webctrl id='TXTUSUARIO' tag='INPUT' /&gt;" Guid="115c3e6c-13cc-45ed-b819-696a61ecc75a" InformativeScreenshot="059e47123b445f3ad826db46050a7e3c.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Fida' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" DelayBefore="0.3" DisplayName="Senha" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,251" sap2010:WorkflowViewState.IdRef="NTypeInto_2" ScopeIdentifier="f568dd77-3daf-40f9-b68d-d6abaf8602e4" Text="[_Password]" Version="V3">
+                      <uix:NTypeInto.Target>
+                        <uix:TargetAnchorable BrowserURL="fida.software.inf.br/mod000" CVScreenId="3a5be684-4465-4776-9a87-8699345ee988" DesignTimeRectangle="793, 531, 350, 50" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;webctrl id='TXTSENHA' tag='INPUT' /&gt;" Guid="d7ddc962-72c5-4ab1-98bc-da6341020983" InformativeScreenshot="bc92db85d5f8aa56f560373522c3c977.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Fida' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                      </uix:NTypeInto.Target>
+                    </uix:NTypeInto>
+                    <uix:NClick ActivateBefore="True" ClickType="Double" CursorMotionType="Smooth" DelayBefore="0.3" DisplayName="Confirmar" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,183" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f568dd77-3daf-40f9-b68d-d6abaf8602e4" Version="V3">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="fida.software.inf.br/mod000" CVScreenId="3a5be684-4465-4776-9a87-8699345ee988" DesignTimeRectangle="793, 597, 350, 50" DesignTimeScaleFactor="1" ElementType="Button" FullSelectorArgument="&lt;webctrl id='BTNGRAVAR' tag='BUTTON' /&gt;" Guid="8313130b-cff7-4415-86c1-bfa7ce366409" InformativeScreenshot="1d9b9c5ff61b594634b4fe93f9fd3b0d.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Fida' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                      </uix:NClick.Target>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </uix:NClick>
+                  </Sequence>
+                </uix:NCheckState.IfExists>
+                <uix:NCheckState.IfNotExists>
+                  <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,296" sap2010:WorkflowViewState.IdRef="Sequence_46">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Throw DisplayName="Throw Consecutive Exceptions exceeded" Exception="[new System.Exception(&quot;Erro&quot;)]" sap:VirtualizedContainerService.HintSize="416,123" sap2010:WorkflowViewState.IdRef="Throw_3">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </Throw>
+                    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="416,111" sap2010:WorkflowViewState.IdRef="MessageBox_2" Text="[&quot;Não apareceu a caixa de login&quot;]" />
+                  </Sequence>
+                </uix:NCheckState.IfNotExists>
+                <uix:NCheckState.Target>
+                  <uix:TargetAnchorable BrowserURL="fida.software.inf.br/mod000" CVScreenId="3a5be684-4465-4776-9a87-8699345ee988" DesignTimeRectangle="793, 465, 350, 239" DesignTimeScaleFactor="1" ElementType="Container" FullSelectorArgument="&lt;webctrl id='form' tag='FORM' /&gt;" Guid="36fe7fa7-da61-4189-9827-f284dcc6db8c" InformativeScreenshot="0bb9d18027ce377a233c183747db8bf1.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Fida' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                </uix:NCheckState.Target>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </uix:NCheckState>
+            </Sequence>
+            <Sequence DisplayName="Menu - Opções" sap:VirtualizedContainerService.HintSize="988,706" sap2010:WorkflowViewState.IdRef="Sequence_14">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Delay Duration="00:00:03" sap:VirtualizedContainerService.HintSize="494,123" sap2010:WorkflowViewState.IdRef="Delay_3" />
+              <uix:NCheckState DisplayName="Check App State 'Menu'" EnableIfNotExists="False" sap:VirtualizedContainerService.HintSize="494,489" sap2010:WorkflowViewState.IdRef="NCheckState_2" ScopeIdentifier="f568dd77-3daf-40f9-b68d-d6abaf8602e4" Timeout="3" Version="V3">
+                <uix:NCheckState.IfExists>
+                  <Sequence DisplayName="Destino aparece" sap:VirtualizedContainerService.HintSize="450,245" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NClick ActivateBefore="True" ClickType="Single" CursorMotionType="Smooth" DisplayName="Click 'Gestão de Produçãoarrow…'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,183" sap2010:WorkflowViewState.IdRef="NClick_8" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f568dd77-3daf-40f9-b68d-d6abaf8602e4" Version="V4">
+                      <uix:NClick.Target>
+                        <uix:TargetAnchorable BrowserURL="fida.software.inf.br/mod150/Dashboard" CVScreenId="293ede62-518e-490a-a48f-6e72b6e5ef07" DesignTimeRectangle="563, 129, 162, 56" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='Gestão de Produçãoarrow_drop_down' class='dropdown-trigger' parentid='fixed' tag='A' /&gt;" Guid="d9fc0fd1-5899-440a-b1af-5a179fcfac89" InformativeScreenshot="3752dde66b27c40cdd03dbf1190ec7e6.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Fida' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                      </uix:NClick.Target>
+                    </uix:NClick>
+                  </Sequence>
+                </uix:NCheckState.IfExists>
+                <uix:NCheckState.IfNotExists>
+                  <Sequence DisplayName="Destino não aparece" sap:VirtualizedContainerService.HintSize="450,92" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </Sequence>
+                </uix:NCheckState.IfNotExists>
+                <uix:NCheckState.Target>
+                  <uix:TargetAnchorable BrowserURL="fida.software.inf.br/mod150/Dashboard" DesignTimeRectangle="8, 129, 1905, 56" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;webctrl parentid='fixed' tag='DIV' /&gt;" Guid="cc616808-4daa-4412-9844-b61b2a19c34e" InformativeScreenshot="781013db23abab6928b8d419868c03e3.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Fida' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                </uix:NCheckState.Target>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </uix:NCheckState>
+            </Sequence>
+            <Sequence DisplayName="Aba - Gestão de Produção ( Lançamento Produção)" sap:VirtualizedContainerService.HintSize="988,725" sap2010:WorkflowViewState.IdRef="Sequence_19">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <uix:NClick ActivateBefore="True" ClickType="Single" CursorMotionType="Smooth" DisplayName="Click (Cadastrar Produção)" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="518,190" sap2010:WorkflowViewState.IdRef="NClick_9" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f568dd77-3daf-40f9-b68d-d6abaf8602e4" Version="V4">
+                <uix:NClick.Target>
+                  <uix:TargetAnchorable BrowserURL="fida.software.inf.br/mod150/Dashboard" CVScreenId="6a566a85-071b-49de-957f-0fffb81040d6" DesignTimeRectangle="563, 303, 280, 58" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='format_list_numberedCadastrar Produção' parentid='dropdown1226' tag='A' /&gt;" Guid="e51701a2-de44-49f7-b0e0-65275c99128f" InformativeScreenshot="4b1f0b8f8cf8c39e1d1a1a2d346503d0.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Fida' /&gt;" SearchSteps="Selector" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete" />
+                </uix:NClick.Target>
+              </uix:NClick>
+              <uix:NApplicationCard AttachMode="ByInstance" CloseMode="Never" DisplayName="Use Browser Chrome: Fida" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="518,448" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InteractionMode="DebuggerApi" IsDisplayNameAuto="True" OpenMode="Never" ScopeGuid="cdf027fe-1343-430e-affa-f2579edaddf8" Version="V2">
+                <uix:NApplicationCard.Body>
+                  <ActivityAction x:TypeArguments="x:Object">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="484,167" sap2010:WorkflowViewState.IdRef="Sequence_77">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <Sequence DisplayName="Selecionar a Filial" sap:VirtualizedContainerService.HintSize="450,57" sap2010:WorkflowViewState.IdRef="Sequence_71">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,177" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Selecionar Filial&quot;]" />
+                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click ''manage_search''" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="NClick_11" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f568dd77-3daf-40f9-b68d-d6abaf8602e4" Version="V4">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable BrowserURL="fida.software.inf.br/mod150/CadastroProducao" CVScreenId="e021ee3c-3a7a-42e3-9ef4-34486848c9cd" CvElementArea="1078, 259, 30, 23" CvTextArea="1081, 263, 23, 15" CvType="Icon" DesignTimeRectangle="1081, 259, 24, 24" DesignTimeScaleFactor="1" FullSelectorArgument="&lt;webctrl id='viewFiltro' tag='I' /&gt;" FuzzySelectorArgument="&lt;webctrl id='viewFiltro' tag='I' type='' class='material-icons prefix' aaname='manage_search' check:innerText='manage_search' /&gt;" Guid="30841ad6-053f-433b-bd69-9ef9283036c6" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEiSURBVEhL7ZS9CsIwFEZ9lYJ7N0efoLi4dSs4CIKFgrj5AOILiIt0kY46ZRC6udVddBcchAxCB+GzbeJvE2slKkIP3OW7pSe5TVrClymEyimEyvkT4T6A6xjQyxo0LSrdgD0OQI+8/4SU0Hf4S27KnvNmzGYE46F/qdoAAeXPScgnPPjo6iyrdgjWNIzCEHTloVlhud7xo0ROrpHuJiZbRGOK1EboFFayQBPejmcCcgnPu7dm4j2QNut3fR4I+L3w2Te8jNT0kJrauyN99dBUWh7WBxaHm+uh0dpE3aGJocuB/FokVUVvIb8buYUJoos/JCB9I1P6nlAKRZAhfekbiuru73PHrbQOd8tjzgeEMbHUQnOWPq6KR5pNIVROIVQMcAIWrzEPNWdKgQAAAABJRU5ErkJggg==" InformativeScreenshot="ebfd66efb459a40b475ad5e8ff18b32f.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Fida' /&gt;" SearchSteps="FuzzySelector, Image, CV" Version="V5" Visibility="Interactive" WaitForReadyArgument="Complete">
+                              <uix:TargetAnchorable.PointOffset>
+                                <uix:PointOffset />
+                              </uix:TargetAnchorable.PointOffset>
+                            </uix:TargetAnchorable>
+                          </uix:NClick.Target>
+                        </uix:NClick>
+                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click ''Empresa''" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="NClick_12" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f568dd77-3daf-40f9-b68d-d6abaf8602e4" Version="V4">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable BrowserURL="fida.software.inf.br/mod150/CadastroProducao" CVScreenId="e021ee3c-3a7a-42e3-9ef4-34486848c9cd" CvTextArea="1147, 428, 205, 20" CvTextArgument="Turno: 2 - 05/08/2025" CvType="Text" DesignTimeRectangle="1131, 428, 764, 37" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;webctrl parentid='formFiltro_Producao' tag='INPUT' type='text' /&gt;" FuzzySelectorArgument="&lt;webctrl parentid='formFiltro_Producao' tag='INPUT' type='text' class='select-dropdown dropdown-trigger' aaname='' /&gt;" Guid="89165aba-1dd6-44b0-8038-c3c9d25d901b" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAwAAAAApCAYAAACCyk7tAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKDSURBVHhe7dxRjqJAFAVQtuKnSa+IxA11/HAFLsLE1XTiVhgQCguodtTJOEO/czovLVQB9t+7UHTVAAAAYQgAAAAQiAAAAACBCAAAABCIAAAAAIEIAAAAEIgAAAAAgQgAAAAQiAAAAACBCAAAABCIAAAAAIEIAAAAEIgAAAAAgQgAAAAQiAAAAACBTAPA177ZVlVTzWr7eRkmAAAAa1YIANtm/zVsAwAAP4oAAAAAgTwXAE51U1V1c77+HpYIfeybboHQ5XO72DdKx7U/dZrT1mRpUbr2KS1D6ub3Juduqz4NA4Pz7jY2H783BgAAa3A4HJrNZnO3ujmPeCEAtI30LrXmWUM/2zdp7sfAcGvq+2tl84bteXi4Nv/5vmFeauQX4+21xia/nVsvvocnHAAArM+9EPBo89954CXgrGEe7+Tf9HfnC/tmTXmp8Z7MmzX2vS5MLI+73tUfAkf++ff6cOIpAAAAa1QKAc80/53XlgANm51Fs98qB4DpcVf5/tK1i4FkqNT0j3O++d6FcwgAAACsVR4Cnm3+OysIAIXjSq7nmgaBfv1/fk5PAAAAWL+u8X+l+e/80wAwWb5TvPazDful2X+k9wpKxwoAAADE9sYA0Db7hX1jM/7Ntfu7+PNr1uO88y4fywNA/rnXn0sAAAAgrgdeAm4rNe5/+gQgBYGhJo34nfCRGvexspd+52OT/z40+3vqkycAAADENg0Af0shOAAAAO8nAAAAQCACAAAABCIAAABAIO8JAAAAwH9BAAAAgEAEAAAACEQAAACAQAQAAAAIRAAAAIBABAAAAAhEAAAAgEDGAHA8HpVSSimllFI/tBJPAAAAIBABAAAAwmiaX2ANcbW203LbAAAAAElFTkSuQmCC" InformativeScreenshot="a4822286ea149dd58956f7644f395738.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Fida' /&gt;" SearchSteps="Selector, FuzzySelector, Image, CV" Version="V5" Visibility="Interactive">
+                              <uix:TargetAnchorable.PointOffset>
+                                <uix:PointOffset />
+                              </uix:TargetAnchorable.PointOffset>
+                            </uix:TargetAnchorable>
+                          </uix:NClick.Target>
+                        </uix:NClick>
+                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click ''FIDA''" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="NClick_13" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f568dd77-3daf-40f9-b68d-d6abaf8602e4" Version="V4">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable BrowserURL="fida.software.inf.br/mod150/CadastroProducao" DesignTimeRectangle="1147, 495, 60, 25" DesignTimeScaleFactor="1" ElementType="Text" FuzzySelectorArgument="[&quot;&lt;webctrl aaname='&quot;+in_Filial +&quot;' parentname='form' tag='SPAN' type='' class='' check:innerText='&quot;+in_Filial +&quot;' /&gt;&quot;]" Guid="3032d982-b8d7-4adf-a11f-a61f8bac1760" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAEAAAAAdCAYAAAAaeWr3AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAEpSURBVFhH7ZgxT0IxFEb9qWyuji4mGidk8U3CgIthIJg4sTg6OONiJGEwYWXARdguHNKWUptogJjX3p7kpuG+j0IPNzzCiSinCDCrWooAs6rFCbhqP0jjonVQsUdqOAGxA+1TqfFDwL4UAUVAEXBUAYPnF7cnVfWe5HuxlOZ9X8af02jm9PrWXfN5fXuXs5s7mc2/TGdLrQVQPjEBfoY+EjiwT+dxuHleuB9kJQC4RoYs8KkzPaOPyU7fkp2AMMM0kAn7lmS+A2KH+E3AX/JZTgAjz+iTI08PwseQnQBG/nL9k5ws1+z7shXeKbISwOHtAcOshTwTYklegH1dyr/XkwnHHeifV12Xq62A/6IIMKs7wKGVGk6A+j9EtFIEmFUtRYBZ1aJcgMgKsUiqMKVdDCMAAAAASUVORK5CYII=" InformativeScreenshot="b401e5ff93a5616128dafe3eb46926ce.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Fida' /&gt;" SearchSteps="FuzzySelector, Image" Version="V5" Visibility="Interactive">
+                              <uix:TargetAnchorable.PointOffset>
+                                <uix:PointOffset />
+                              </uix:TargetAnchorable.PointOffset>
+                            </uix:TargetAnchorable>
+                          </uix:NClick.Target>
+                        </uix:NClick>
+                        <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" DisplayName="Keyboard Shortcuts" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,205" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_1" Shortcuts="[d(hk)][k(esc)][u(hk)]" Version="V4" />
+                      </Sequence>
+                      <Sequence DisplayName="Filtrar Por" sap:VirtualizedContainerService.HintSize="450,50" sap2010:WorkflowViewState.IdRef="Sequence_72">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click ''Escolha uma Opção''" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,190" sap2010:WorkflowViewState.IdRef="NClick_14" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f568dd77-3daf-40f9-b68d-d6abaf8602e4" Version="V4">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable BrowserURL="fida.software.inf.br/mod150/CadastroProducao" CVScreenId="159d19d3-37cc-433f-9e7a-ef14bda16205" CvElementArea="1132, 500, 757, 34" CvType="InputBox" DesignTimeRectangle="1131, 497, 764, 37" DesignTimeScaleFactor="1" ElementType="InputBox" FullSelectorArgument="&lt;webctrl idx='2' parentid='formFiltro_Producao' tag='INPUT' type='text' /&gt;" FuzzySelectorArgument="&lt;webctrl class='select-dropdown dropdown-trigger' parentid='formFiltro_Producao' tag='INPUT' type='text' aaname='' /&gt;" Guid="e1992c73-b8de-4552-806e-63ec6326f725" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAwAAAAApCAYAAACCyk7tAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARQSURBVHhe7dvLbdtKGAZQt+KlgVQkwA0FXrgCN5CdAeF2cFvIIoD3twpePqWZn0OKdCxHzpwDzEKk+Bp68X0Ufdd8tJ//ND/+/W/8AAAA3JKPLwAAAMDNUgAAAKAiCgAAAFREAQAAgIooAAAAUBEFAAAAKqIAAABARRQAAACoiAIAAAAVUQAAAKAiCgAAAFREAQAAgIooAAAAUJGbKgDHx7vm7vE4fnprnr7dNQ/f38bPAADA78oLwK+n5uGuDeFhfFYIr7kAvH1/mM374XVc+dGm+/ztqZ3l4dhXOxYAADelUAAemqdf4+dPVmcBODaHJIyfTCH9NB8f5/g43uPXw1A24rEBAPhrKQB/WH/NiwF8KAeezgMA8FF2FoAhlJ9fU4nfHZ9mF9fHbefBdqkA9Mun7ZaelC+tD/pXbeJT9Xjd0+fXdN+H9upa01PzdFkiO9d2rIb3DYWrP9/TNZ3nJH9laH4ea/civm5UKlnxO9f4JQIAgG2en5+b+/v71dF9Z4tdBSAP6F1IPITQnIfJ8/oxjKYhsvD9UgHowuc5RA/7ybdJw++4zUpY3V4A2v2E4N0H4bgsXNMhDdN9WVgJ+P36UnhPZN85n8ds3tL9XLoXhfuQFpXZ/qbjXihXAABcz1oJ2Br+Oxv+CXgKsEMITENlKpaDVP4U+ywuLxaAsM+lfU02rY/n2V93LAAhuJfC/MUAPxSWxV8Buu0vher+XEIBmM1zfpy1ezEX7mvp2jtLywEA+DSlErAn/Hf2vQLUB942XM5C7xAil4JuF0iLxSELt+UCELcrBfx+u1NhacfVCkC47tKyftv8fFYLwGwug+w75TnJl6/fi8H4i0wyTvvsjlecvy37BQDg2tISsDf8d971T8B9iO6DYx5MP70ATGE7CfSlgpC6ZgEYiki63YVfADbMd3495TnJl6/fi+nendeHfSoAAAA3rwv+7wn/nXcVgMH2106WQnlcvrcAlPa7dKxJcX0f5H+3AJTC/oUC0Fqbt/n25TmJ57u8z9L2YdnS38Cuvw0AAG7VjgLQBsXHNDiHcNpvm4fLLf8EnIbjvQVgFsrHfa4VgPlxx3NLr7s0DxcLwPx8++sJ1zg3Hj+e83QtWZAfjlF6gp9tP25buhexHPTzGb47nHd6reMxiqUCAICvZMM/AbejD5fn8DmNWbCN22ehdgra05gXjd0FoDWF7Ol4xwu/AHSm0DuMNujGwB8/dy4WgFa4/sNrKEkrsuvox3x+znNyzO9F6XoX70V+H6Z9xXmO5xPXAwDwNeUFgBtXLkXLuu+H0gIAQNUUgC/lPQWge4Jf+jUBAIAaKQBfyt4CMOheefIKDwAAHQXgS9lZAPr/Ueh+AfAaEAAAAwUAAAAqogAAAEBFFAAAAKiIAgAAABVRAAAAoCIKAAAAVEQBAACAiigAAABQkVMBeHl5MQzDMAzDMAzjLx0TvwAAAEBFFAAAAKhG0/wP3d7/LXgOkowAAAAASUVORK5CYII=" InformativeScreenshot="e44034d57b6b5b41974f3760a12eb11e.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Fida' /&gt;" SearchSteps="Selector, FuzzySelector, Image, CV" Version="V5" Visibility="Interactive">
+                              <uix:TargetAnchorable.PointOffset>
+                                <uix:PointOffset />
+                              </uix:TargetAnchorable.PointOffset>
+                            </uix:TargetAnchorable>
+                          </uix:NClick.Target>
+                        </uix:NClick>
+                        <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click ''ID da Produção''" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,181" sap2010:WorkflowViewState.IdRef="NClick_15" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="f568dd77-3daf-40f9-b68d-d6abaf8602e4" Version="V4">
+                          <uix:NClick.Target>
+                            <uix:TargetAnchorable BrowserURL="fida.software.inf.br/mod150/CadastroProducao" CVScreenId="159d19d3-37cc-433f-9e7a-ef14bda16205" CvTextArea="1147, 587, 224, 15" CvTextArgument="Registro Incluido em 05/08/2025 as 15:41h" CvType="Text" DesignTimeRectangle="1131, 547, 764, 50" DesignTimeScaleFactor="1" ElementType="Text" FullSelectorArgument="&lt;webctrl aaname='ID da Produção' parentname='formFiltro_Producao' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='ID da Produção' parentname='formFiltro_Producao' tag='SPAN' type='' class='' check:innerText='ID da Produção' /&gt;" Guid="f688efa7-a0be-4fc5-aabf-2ae83d805670" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAwAAAAA2CAYAAABwSv6jAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAASuSURBVHhe7d2/bxxFGAZg/6l0tJQ0SEh00JAGSEFDREUkCnADVCmQKJFiJMdRYgtLdnSODQ3QLbyOJwyT3b3DPhPu5nmkkX37Y+abS/O9vrWzc3FxMRweHg6LxcIwDMMwDMMwjC0d6fnT+wsAhmEYhmEYhtHBeCUAAAAA20sAAACAjggAAADQEQEAAAA6IgAAAEBHBAAAAOiIAAAAAB0RAAAAoCMCAAAAdEQAAACAjggAAADQEQEAAAA6IgAAAEBHBAAAAOiIAAAAAB0RAAAAoCMCAAAAdEQAAACAjjx9+nQ4Pz8XAAAAoAdPnjwZnj9/PuwkBSQNbIr9w5+Ht97/6PLrJtnUugEA2A6PHz8ezs7Ohp2kgKSBdWib3LNffv3r9cfDG+988I/x5nsfXrsRXkcj/cU3D16p6d1P7g2//f7H1RXrt466W6k3dZf3M+Pu/d2rswAA8LdHjx4Np6enw05SQNLAOrRNbgkA3//40+XrIq/TdN/5/MurI6tr17iOBIC64S+N9G2GgHXU3cr7mL2U9/kmwQoAgO22t7c3HB8fDzvPnj0b9vf3rw7fTNvkTgWAyDVpWMfOzWnXuI42AMQ65p1z2/MDAMCc/N7vYrEYdk5OToaHDx9eHb6ZtsmdCwCRTwCWfQpQP66TwLD74IdXGun2kZ68njMWANpaS20Z9Zzl04J6vbH9Las79yyrIebWy1yZuxxv54tcW987dg0AANvv5Z8BPTo6Gg4ODq4O38y/DQBjjXgt53N/5okyX/2oS47d+/q7y++jNMVTa8bYum3tpfGv5ynr16GlrFcCQqxSd+ZtayjXlTXH1su5cj77LmtknsxXX5s66jUj5+vaAADow8sAkE8A1vVnQNsmum1oW2NNcDF1b7tGqzTCdUPeagPAWKOd79va2vuK+viqdY/tvb13ar0pq9QxdRwAgO32MgCs8/8BaJvcZc3mXIObOd6+8+nlHLV2jSjr1I+6ZO4pOVdfO3Z9AkAdCCKvx+ata1217lUCwNR6tVxT76PMOVVHrDIvAADb5X8RAOYa0akGtl0j96fxLWuk+U0TPNfg5txU8ChSW0Ztqt661lXrvmkAyDx5vKeusd7XVB0xNy8AANvptQeAHMu5sQY1SoPb3pvX5bn2sWb/NgPA1H318VXqLq/b/bf3ztU5dq4+NvXez/2bAACwvV5rAEhjXTfDU3Jd3SSX+ep720Y9TfDYIz21uca6aOeNsn59vG3aI+eX1V2OlTpTS2qqP80YWy/nyqjXKHXU+8rc7fucuZbtHQCA7fOfBoDyfHoZbWM9J9eW+zLXi8Z3eo3Pvvr2ssG9jQAQ7Xptg10sqztyrJ6nNPX5WrTr5fvS9NdrZD9l7/W+stdyTcbYngAA2H63EgC4PXfv744GDQAAWIUAsGHKT/vrTwcAAGBVAsAGSvPvER4AAK5DANggefQnvyMw9fsGAACwjAAAAAAdEQAAAKAjAgAAAHREAAAAgI4IAAAA0BEBAAAAOiIAAABARwQAAADoiAAAAAAdEQAAAKAjAgAAAHREAAAAgI4IAAAA0BEBAAAAOiIAAABARwQAAADoiAAAAAAdeREALoY/AUGH91XSuymkAAAAAElFTkSuQmCC" InformativeScreenshot="6479ff9534388dbe17d6579490d9a3af.png" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Fida' /&gt;" SearchSteps="FuzzySelector, Image, CV" Version="V5" Visibility="Interactive">
+                              <uix:TargetAnchorable.PointOffset>
+                                <uix:PointOffset />
+                              </uix:TargetAnchorable.PointOffset>
+                            </uix:TargetAnchorable>
+                          </uix:NClick.Target>
+                        </uix:NClick>
+                      </Sequence>
+                    </Sequence>
+                  </ActivityAction>
+                </uix:NApplicationCard.Body>
+                <uix:NApplicationCard.TargetApp>
+                  <uix:TargetApp Area="-8, -8, 1936, 1056" BrowserType="Chrome" IconBase64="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" InformativeScreenshot="36037acf99346362ad435d29b6439160.jpg" Selector="&lt;html app='chrome.exe' title='Fida' /&gt;" Url="https://fida.software.inf.br/mod150/CadastroProducao" Version="V2" />
+                </uix:NApplicationCard.TargetApp>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </uix:NApplicationCard>
+            </Sequence>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1936, 1056" BrowserType="Chrome" IconBase64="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" sap2010:WorkflowViewState.IdRef="TargetApp_1" InformativeScreenshot="27c0da37b49036bca7374a561e268dc4.jpg" Selector="&lt;html app='chrome.exe' title='Fida' /&gt;" Url="https://fida.software.inf.br/mod150/Dashboard" />
+      </uix:NApplicationCard.TargetApp>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </uix:NApplicationCard>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1056,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="[UiPath.Core.Activities.LogLevel.Warn]" Message="[&quot;Aberto o Fida Software&quot;]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:LogMessage>
+  </Sequence>
+</Activity>
